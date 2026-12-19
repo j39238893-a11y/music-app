@@ -8,32 +8,25 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
+    defaults:
+      run:
+        working-directory: SonicAtlas_Android_Project
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-
-    - name: Unzip project files
-      run: |
-        unzip -o SonicAtlas_Android_APK_Project.zip
-        cp -r SonicAtlas_Android_Project/* .
-
     - name: Set up JDK 17
       uses: actions/setup-java@v4
       with:
         java-version: '17'
         distribution: 'temurin'
-
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v3
       with:
         gradle-version: '8.5'
-
     - name: Build with Gradle
       run: gradle assembleDebug
-
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
         name: app-debug-apk
-        path: app/build/outputs/apk/debug/*.apk
+        path: SonicAtlas_Android_Project/app/build/outputs/apk/debug/*.apk
